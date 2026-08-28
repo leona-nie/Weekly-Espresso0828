@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小品每周深烘 - 2026-08-28</title>
+<style>
+/* ===== 基础重置 ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ===== CSS 变量 ===== */
+:root {
+  --pink: #FFB6C1;
+  --pink-light: #FFF0F3;
+  --pink-dark: #E8929E;
+  --bg: #FFF5F6;
+  --card-bg: #FFFFFF;
+  --text: #2D2D2D;
+  --text-secondary: #6B6B6B;
+  --text-muted: #999999;
+  --border: #F0E0E3;
+  --shadow: 0 2px 12px rgba(255, 182, 193, 0.15);
+  --shadow-hover: 0 6px 24px rgba(255, 182, 193, 0.28);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+}
+
+/* ===== 布局 ===== */
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ===== 顶部横幅 ===== */
+.hero {
+  background: linear-gradient(135deg, var(--pink) 0%, #FFD0D8 40%, #FFE0E8 70%, #FFF0F3 100%);
+  padding: 40px 20px 36px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.3) 0%, transparent 50%),
+              radial-gradient(circle at 70% 50%, rgba(255,255,255,0.2) 0%, transparent 50%);
+  animation: shimmer 8s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(2%, 1%); }
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+.hero h1 {
+  font-size: 2.2em;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(200, 100, 120, 0.3);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+.hero .subtitle {
+  font-size: 0.95em;
+  color: rgba(255,255,255,0.9);
+  font-weight: 500;
+}
+.hero .date-badge {
+  display: inline-block;
+  margin-top: 10px;
+  background: rgba(255,255,255,0.85);
+  color: var(--pink-dark);
+  padding: 4px 18px;
+  border-radius: 20px;
+  font-size: 0.9em;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+
+/* ===== 统计栏 ===== */
+.stats-bar {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  padding: 18px 20px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.stat-item {
+  text-align: center;
+}
+.stat-num {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: var(--pink-dark);
+}
+.stat-label {
+  font-size: 0.8em;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ===== 标签筛选栏 ===== */
+.tag-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 24px;
+  justify-content: center;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+}
+.tag-filter {
+  padding: 5px 14px;
+  border-radius: 16px;
+  font-size: 0.82em;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  user-select: none;
+}
+.tag-filter:hover {
+  border-color: var(--pink);
+  color: var(--pink-dark);
+}
+.tag-filter.active {
+  background: var(--pink);
+  color: #fff;
+  border-color: var(--pink);
+}
+.tag-filter .count {
+  margin-left: 4px;
+  opacity: 0.7;
+  font-size: 0.85em;
+}
+
+/* ===== 卡片网格 ===== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+  gap: 18px;
+}
+
+/* ===== 企业聚合卡片 ===== */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 0;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+  border-color: var(--pink);
+}
+.card.hidden {
+  display: none;
+}
+
+/* ===== 企业卡片头部 ===== */
+.card-enterprise-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 22px;
+  background: linear-gradient(135deg, var(--pink-light) 0%, #FFFFFF 100%);
+  border-bottom: 1.5px solid var(--border);
+}
+.enterprise-icon {
+  font-size: 1.3em;
+}
+.enterprise-name {
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+}
+.enterprise-count {
+  font-size: 0.78em;
+  color: var(--pink-dark);
+  font-weight: 600;
+  background: #fff;
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--pink);
+}
+
+/* ===== 卡片子条目列表 ===== */
+.card-items {
+  padding: 0;
+}
+.card-item {
+  padding: 18px 22px;
+}
+.card-item + .card-item {
+  border-top: 1px dashed var(--border);
+}
+
+/* ===== 子条目标签 ===== */
+.item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 10px;
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+/* 标签颜色方案 — 政企互动场景 */
+.tag-meeting     { background: #EDE9FE; color: #7C3AED; }   /* 紫色 - 高层会见/政企互动 */
+.tag-partner     { background: #DBEAFE; color: #2563EB; }   /* 蓝色 - 战略合作/签约 */
+.tag-invest      { background: #D1FAE5; color: #059669; }   /* 绿色 - 项目投资/投产 */
+.tag-global      { background: #FEF3C7; color: #D97706; }   /* 黄色 - 国际合作/外事 */
+.tag-product     { background: #FCE7F3; color: #DB2777; }   /* 粉色 - 产品发布/技术 */
+.tag-funding     { background: #E0E7FF; color: #4F46E5; }   /* 靛蓝 - 投融资 */
+.tag-policy      { background: #FEE2E2; color: #DC2626; }   /* 红色 - 政策法规 */
+.tag-energy      { background: #FEF3C7; color: #D97706; }   /* 黄色 - 能源/新能源 */
+.tag-robot       { background: #F3E8FF; color: #9333EA; }   /* 深紫 - 机器人 */
+.tag-cloud       { background: #E0F2FE; color: #0284C7; }   /* 天蓝 - 云计算 */
+.tag-auto        { background: #D1FAE5; color: #059669; }   /* 绿色 - 自动驾驶 */
+.tag-chip        { background: #DBEAFE; color: #2563EB; }   /* 蓝色 - 芯片/算力 */
+.tag-ai          { background: #EDE9FE; color: #7C3AED; }   /* 紫色 - AI/大模型 */
+.tag-default     { background: #F5F5F5; color: #737373; }   /* 灰色 - 其他 */
+
+/* ===== 子条目内容 ===== */
+.item-title {
+  font-size: 0.98em;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+.item-summary {
+  font-size: 0.9em;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+.item-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78em;
+  color: var(--text-muted);
+}
+.item-source {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.source-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--pink-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65em;
+}
+.item-link {
+  color: var(--pink-dark);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85em;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--pink);
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.item-link:hover {
+  background: var(--pink);
+  color: #fff;
+}
+
+/* ===== 页脚 ===== */
+.footer {
+  text-align: center;
+  padding: 28px 20px;
+  color: var(--text-muted);
+  font-size: 0.82em;
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+}
+.footer .brand {
+  color: var(--pink-dark);
+  font-weight: 600;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.5em; }
+  .card-grid { grid-template-columns: 1fr; }
+  .stats-bar { gap: 16px; }
+  .stat-num { font-size: 1.2em; }
+  .card-enterprise-header { padding: 12px 16px; }
+  .card-item { padding: 14px 16px; }
+}
+
+/* ===== 无结果 ===== */
+.no-result {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+.no-result .icon { font-size: 3em; margin-bottom: 12px; }
+</style>
+</head>
+<body>
+
+<!-- ========== 顶部横幅 ========== -->
+<header class="hero">
+  <div class="hero-content">
+    <h1>☕ 小品每周深烘</h1>
+    <p class="subtitle">重点企业 · 每周高管会见 &amp; 重要动态精选</p>
+    <span class="date-badge">📅 2026年08月17日 - 08月28日</span>
+  </div>
+</header>
+
+<!-- ========== 统计栏 ========== -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">20</div>
+    <div class="stat-label">精选资讯</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">16</div>
+    <div class="stat-label">覆盖企业</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">18</div>
+    <div class="stat-label">资讯来源</div>
+  </div>
+</div>
+
+<!-- ========== 标签筛选栏 ========== -->
+<div class="tag-filter-bar" id="tagFilterBar">
+  <span class="tag-filter active" data-tag="all">全部<span class="count">20</span></span>
+  <span class="tag-filter" data-tag="高层会见">高层会见</span>
+  <span class="tag-filter" data-tag="战略合作">战略合作</span>
+  <span class="tag-filter" data-tag="签约仪式">签约仪式</span>
+  <span class="tag-filter" data-tag="项目投资">项目投资</span>
+  <span class="tag-filter" data-tag="国际合作">国际合作</span>
+  <span class="tag-filter" data-tag="政企互动">政企互动</span>
+  <span class="tag-filter" data-tag="绿色能源">绿色能源</span>
+  <span class="tag-filter" data-tag="新能源">新能源</span>
+  <span class="tag-filter" data-tag="资本运作">资本运作</span>
+  <span class="tag-filter" data-tag="AI">AI</span>
+  <span class="tag-filter" data-tag="科技创新">科技创新</span>
+  <span class="tag-filter" data-tag="外事拜会">外事拜会</span>
+</div>
+
+<!-- ========== 卡片网格 ========== -->
+<main class="container">
+  <div class="card-grid" id="cardGrid">
+
+    <!-- 中交集团 -->
+    <div class="card" data-tags="高层会见,战略合作,签约仪式,政企互动" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">🏗️</span>
+        <span class="enterprise-name">中交集团</span>
+        <span class="enterprise-count">2 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="高层会见,战略合作,签约仪式">
+          <div class="item-tags">
+            <span class="tag tag-meeting">#高层会见</span>
+            <span class="tag tag-partner">#战略合作</span>
+            <span class="tag tag-partner">#签约仪式</span>
+          </div>
+          <div class="item-title">中交集团总经理张炳南拜会四川省长施小琳并见证战略合作协议签署</div>
+          <div class="item-summary">8月26日，中交集团党委副书记、总经理张炳南在成都拜会四川省委副书记、省长施小琳，双方共同见证签署深化战略合作协议，将围绕全交通、全城市、全水域、全绿色、全数字五大领域开展全方位多层次合作。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>同花顺财经 · 8月26日</span></span>
+            <a class="item-link" href="http://stock.10jqka.com.cn/hks/20260826/c679319852.shtml" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+        <div class="card-item" data-tags="高层会见,签约仪式,政企互动">
+          <div class="item-tags">
+            <span class="tag tag-meeting">#高层会见</span>
+            <span class="tag tag-partner">#签约仪式</span>
+            <span class="tag tag-meeting">#政企互动</span>
+          </div>
+          <div class="item-title">中交集团董事长宋海良出席深化中央企业与重庆市合作座谈会并见证三项签约</div>
+          <div class="item-summary">8月27日，中交集团董事长宋海良在北京出席深化中央企业与重庆市合作座谈会，见证中交总承包、中交资本、长江建设集团等与重庆涪陵区、渝富控股、铜梁区的三组项目签约，深化央地合作。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>同花顺财经 · 8月27日</span></span>
+            <a class="item-link" href="https://news.10jqka.com.cn/20260827/c679363917.shtml" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中国华能集团 -->
+    <div class="card" data-tags="项目投资,绿色能源,签约仪式" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">⚡</span>
+        <span class="enterprise-name">中国华能集团</span>
+        <span class="enterprise-count">2 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="项目投资,绿色能源,签约仪式">
+          <div class="item-tags">
+            <span class="tag tag-invest">#项目投资</span>
+            <span class="tag tag-energy">#绿色能源</span>
+            <span class="tag tag-partner">#签约仪式</span>
+          </div>
+          <div class="item-title">中国华能与重庆市政府签署投资协议，涵盖巴南区绿色能源项目</div>
+          <div class="item-summary">8月27日，在深化中央企业与重庆市合作座谈会上，中国华能董事长温枢刚出席，集团与重庆市政府签署投资协议，涵盖巴南区绿色能源等项目，推动绿色低碳转型。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>新能源产业网 · 8月27日</span></span>
+            <a class="item-link" href="https://newenergy.in-en.com/html/newenergy-2456273.shtml" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+        <div class="card-item" data-tags="战略合作,签约仪式">
+          <div class="item-tags">
+            <span class="tag tag-partner">#战略合作</span>
+            <span class="tag tag-partner">#签约仪式</span>
+          </div>
+          <div class="item-title">中国华能与招商局集团签署战略合作协议</div>
+          <div class="item-summary">8月19日，中国华能董事长温枢刚、总经理钟国东与招商局集团董事长缪建民、总经理石岱会谈并见证签约，双方围绕交通物流、清洁能源、综合金融、科技创新、产业协同等领域开展战略合作。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>招商局集团官网 · 8月20日</span></span>
+            <a class="item-link" href="https://www.cmhk.com:8848/main/xwzx/jtyw/content/2090378831474606081_2090378831487188994.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 沙特阿美 -->
+    <div class="card" data-tags="国际合作,项目投资,签约仪式,战略合作,能源" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">🛢️</span>
+        <span class="enterprise-name">沙特阿美（Saudi Aramco）</span>
+        <span class="enterprise-count">2 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="国际合作,项目投资,签约仪式">
+          <div class="item-tags">
+            <span class="tag tag-global">#国际合作</span>
+            <span class="tag tag-invest">#项目投资</span>
+            <span class="tag tag-partner">#签约仪式</span>
+          </div>
+          <div class="item-title">达力普6亿美元沙特智能制造基地签约，落地沙特阿美SPARK园区</div>
+          <div class="item-summary">8月24日，港股达力普控股与沙特萨勒曼国王能源城（SPARK）签署达曼智能制造基地土地使用协议，一期投资6亿美元、年产能30万吨，出租方为沙特阿美全资子公司，达力普已获批沙特阿美无限制条件供应商。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>维科网 · 8月24日</span></span>
+            <a class="item-link" href="https://www.wedoany.com/shortnews/459518.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+        <div class="card-item" data-tags="战略合作,能源,国际合作">
+          <div class="item-tags">
+            <span class="tag tag-partner">#战略合作</span>
+            <span class="tag tag-energy">#能源</span>
+            <span class="tag tag-global">#国际合作</span>
+          </div>
+          <div class="item-title">荣盛石化与沙特阿美深化五大领域合作</div>
+          <div class="item-summary">8月26日，荣盛石化披露与沙特阿美在前沿技术共享、稳定原油供应、无息采购授信、原油仓储合作、全球销售渠道五大领域深度绑定，沙特阿美向浙石化供应48万桶/日高品质原油。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>长江商报 · 8月26日</span></span>
+            <a class="item-link" href="http://www.changjiangtimes.com/2026/08/655997.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 比亚迪 -->
+    <div class="card" data-tags="国际合作,签约仪式,新能源" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">🚗</span>
+        <span class="enterprise-name">比亚迪</span>
+        <span class="enterprise-count">2 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="国际合作,签约仪式,新能源">
+          <div class="item-tags">
+            <span class="tag tag-global">#国际合作</span>
+            <span class="tag tag-partner">#签约仪式</span>
+            <span class="tag tag-energy">#新能源</span>
+          </div>
+          <div class="item-title">比亚迪电池与蒙古国乌兰巴托市签署战略合作谅解备忘录</div>
+          <div class="item-summary">8月22日，比亚迪电池与蒙古国首都乌兰巴托市签署战略合作MOU，围绕扩大电动汽车推广、布局城市绿色驿站快充、落地电池储能系统、落地云巴智慧公交四大方向合作，打造中蒙绿色城市合作样板。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>盖世汽车 · 8月26日</span></span>
+            <a class="item-link" href="https://i.gasgoo.com/news/70470356.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+        <div class="card-item" data-tags="国际合作,签约仪式,新能源">
+          <div class="item-tags">
+            <span class="tag tag-global">#国际合作</span>
+            <span class="tag tag-partner">#签约仪式</span>
+            <span class="tag tag-energy">#新能源</span>
+          </div>
+          <div class="item-title">比亚迪与马来西亚Bus Cap签署MOU，推进电动巴士本地化</div>
+          <div class="item-summary">8月18日，比亚迪马来西亚公司与马来西亚上市巴士制造商Bus Cap在深圳签署独家MOU，以电动巴士本地化组装制造为重点，探索在霹雳州建厂，契合马来西亚国家能源转型路线图。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>中国交通报 · 8月27日</span></span>
+            <a class="item-link" href="https://www.zgjtb.com/2026-08/27/content_534615.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中国石油 -->
+    <div class="card" data-tags="高层会见,政企互动" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">⛽</span>
+        <span class="enterprise-name">中国石油</span>
+        <span class="enterprise-count">1 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="高层会见,政企互动">
+          <div class="item-tags">
+            <span class="tag tag-meeting">#高层会见</span>
+            <span class="tag tag-meeting">#政企互动</span>
+          </div>
+          <div class="item-title">中国石油董事长戴厚良出席深化中央企业与重庆市合作座谈会</div>
+          <div class="item-summary">8月27日，中国石油集团董事长戴厚良出席在北京举行的深化中央企业与重庆市合作座谈会，与重庆市委书记袁家军、国资委主任程福波等共同探讨深化央地合作、培育新质生产力。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>中国石油新闻中心 · 8月28日</span></span>
+            <a class="item-link" href="https://news.cnpc.com.cn/system/2026/08/28/030201600.shtml" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 招商局集团 -->
+    <div class="card" data-tags="战略合作,签约仪式" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">🚢</span>
+        <span class="enterprise-name">招商局集团</span>
+        <span class="enterprise-count">1 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="战略合作,签约仪式">
+          <div class="item-tags">
+            <span class="tag tag-partner">#战略合作</span>
+            <span class="tag tag-partner">#签约仪式</span>
+          </div>
+          <div class="item-title">招商局集团与中国华能签署战略合作协议</div>
+          <div class="item-summary">8月19日，招商局集团董事长缪建民、总经理石岱与中国华能董事长温枢刚、总经理钟国东会谈并见证签约，双方围绕交通物流、清洁能源、综合金融、科技创新、产业协同等领域构建战略伙伴关系。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>中国经济信息网 · 8月21日</span></span>
+            <a class="item-link" href="https://www.cei.cn//defaultsite/s/article/2026/08/21/4b4ff607-9d914745-01a0-21dcca19-6fc5_2026.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 国机集团 -->
+    <div class="card" data-tags="高层会见,政企互动" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">🏭</span>
+        <span class="enterprise-name">国机集团</span>
+        <span class="enterprise-count">1 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="高层会见,政企互动">
+          <div class="item-tags">
+            <span class="tag tag-meeting">#高层会见</span>
+            <span class="tag tag-meeting">#政企互动</span>
+          </div>
+          <div class="item-title">国机集团董事长张晓仑出席深化中央企业与重庆市合作座谈会</div>
+          <div class="item-summary">8月27日，国机集团董事长张晓仑出席深化中央企业与重庆市合作座谈会，与重庆市及国资委领导交流，围绕科技创新、产业升级等领域深化央地合作。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>国机集团官网 · 8月27日</span></span>
+            <a class="item-link" href="https://www.sinomach.com.cn/xwzx/jtdt/2026jtyw/202608/t20260827_651993.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 拜耳 -->
+    <div class="card" data-tags="外事拜会,国际合作" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">💊</span>
+        <span class="enterprise-name">拜耳（Bayer）</span>
+        <span class="enterprise-count">1 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="外事拜会,国际合作">
+          <div class="item-tags">
+            <span class="tag tag-global">#外事拜会</span>
+            <span class="tag tag-global">#国际合作</span>
+          </div>
+          <div class="item-title">商务部副部长凌激会见拜耳集团全球执行副总裁伯宁格</div>
+          <div class="item-summary">8月27日，商务部副部长兼国际贸易谈判副代表凌激会见拜耳集团全球执行副总裁伯宁格，双方就拜耳在华业务发展、合作机遇及行业关切等议题进行交流。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>商务部官网 · 8月27日</span></span>
+            <a class="item-link" href="http://www.mofcom.gov.cn/syxwfb/art/2026/art_8610fd93a31042d1b4df5a5f184a880a.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中国中煤 -->
+    <div class="card" data-tags="高层会见,战略合作" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">⛏️</span>
+        <span class="enterprise-name">中国中煤</span>
+        <span class="enterprise-count">1 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="高层会见,战略合作">
+          <div class="item-tags">
+            <span class="tag tag-meeting">#高层会见</span>
+            <span class="tag tag-partner">#战略合作</span>
+          </div>
+          <div class="item-title">中国中煤董事长王树东会见中国船舶集团董事长徐鹏</div>
+          <div class="item-summary">8月26日，中国中煤董事长王树东在集团总部会见中国船舶集团董事长徐鹏一行，双方围绕服务国家重大战略、加强"十五五"时期战略合作、促进优势互补进行深入交流并达成共识。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>东方财富 · 8月26日</span></span>
+            <a class="item-link" href="https://finance.eastmoney.com/a/202608263855013921.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中国船舶集团 -->
+    <div class="card" data-tags="高层会见,战略合作" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">🚢</span>
+        <span class="enterprise-name">中国船舶集团</span>
+        <span class="enterprise-count">1 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="高层会见,战略合作">
+          <div class="item-tags">
+            <span class="tag tag-meeting">#高层会见</span>
+            <span class="tag tag-partner">#战略合作</span>
+          </div>
+          <div class="item-title">中国船舶集团董事长徐鹏赴中国中煤集团会谈</div>
+          <div class="item-summary">8月26日，中国船舶集团董事长徐鹏一行到访中国中煤，与中煤董事长王树东就"十五五"战略合作、优势互补、推动高质量发展等进行深入交流并达成共识。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>新浪财经 · 8月26日</span></span>
+            <a class="item-link" href="https://wap.cj.sina.cn/7x24/5060249" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中国诚通 -->
+    <div class="card" data-tags="高层会见,资本运作" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">🏦</span>
+        <span class="enterprise-name">中国诚通</span>
+        <span class="enterprise-count">1 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="高层会见,资本运作">
+          <div class="item-tags">
+            <span class="tag tag-meeting">#高层会见</span>
+            <span class="tag tag-funding">#资本运作</span>
+          </div>
+          <div class="item-title">中国诚通董事长奚正平会见中国长安汽车董事长朱华荣</div>
+          <div class="item-summary">8月27日，中国诚通董事长奚正平在集团总部会见中国长安汽车董事长朱华荣一行，双方就基金投资、资产管理、科技创新等方面深化合作进行交流，聚焦战略性新兴产业项目投资与上市公司资本运作。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>观点网 · 8月27日</span></span>
+            <a class="item-link" href="https://www.guandian.cn/article/20260827/593270.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中国长安汽车 -->
+    <div class="card" data-tags="高层会见,资本运作" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">🚙</span>
+        <span class="enterprise-name">中国长安汽车</span>
+        <span class="enterprise-count">1 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="高层会见,资本运作">
+          <div class="item-tags">
+            <span class="tag tag-meeting">#高层会见</span>
+            <span class="tag tag-funding">#资本运作</span>
+          </div>
+          <div class="item-title">中国长安汽车董事长朱华荣拜会中国诚通集团</div>
+          <div class="item-summary">8月27日，中国长安汽车董事长朱华荣一行到访中国诚通，双方围绕战略性新兴产业项目投资、上市公司资本运作、资产管理等方面加强合作进行深入交流。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>网易 · 8月27日</span></span>
+            <a class="item-link" href="https://www.163.com/dy/article/L5CB7DMH053469RG.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 阿斯利康 -->
+    <div class="card" data-tags="项目投资,国际合作" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">🧬</span>
+        <span class="enterprise-name">阿斯利康（AstraZeneca）</span>
+        <span class="enterprise-count">1 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="项目投资,国际合作">
+          <div class="item-tags">
+            <span class="tag tag-invest">#项目投资</span>
+            <span class="tag tag-global">#国际合作</span>
+          </div>
+          <div class="item-title">阿斯利康、默克等跨国药企加大在华投资布局</div>
+          <div class="item-summary">8月26日，市场报道显示阿斯利康、诺华、礼来、默克等跨国药企纷纷加码中国市场，默克将中国列为全球四大区域市场之一，勃林格殷格翰将在上海张江设立新研发中心。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>东方财富基金 · 8月26日</span></span>
+            <a class="item-link" href="https://fund.eastmoney.com/a/202608263854211684.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 支付宝（阿里巴巴） -->
+    <div class="card" data-tags="AI,科技创新,企业合作" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">💳</span>
+        <span class="enterprise-name">支付宝（阿里巴巴）</span>
+        <span class="enterprise-count">1 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="AI,科技创新,企业合作">
+          <div class="item-tags">
+            <span class="tag tag-ai">#AI</span>
+            <span class="tag tag-cloud">#科技创新</span>
+            <span class="tag tag-partner">#企业合作</span>
+          </div>
+          <div class="item-title">支付宝发布内地首个智能体商业底座，联合20家企业共建生态</div>
+          <div class="item-summary">8月17日，支付宝在杭州召开AI生态合作伙伴大会，发布内地首个智能体商业底座及多智能体跨端互联AHA协议体系，联合千问、华为、OPPO、比亚迪、吉利等20余家企业共建智能体互联生态。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>香港经济日报 · 8月17日</span></span>
+            <a class="item-link" href="https://invest.hket.com/article/4177752/" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中国中车 -->
+    <div class="card" data-tags="高层会见,政企互动" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">🚄</span>
+        <span class="enterprise-name">中国中车</span>
+        <span class="enterprise-count">1 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="高层会见,政企互动">
+          <div class="item-tags">
+            <span class="tag tag-meeting">#高层会见</span>
+            <span class="tag tag-meeting">#政企互动</span>
+          </div>
+          <div class="item-title">中国中车董事长孙永才与湖南省政府工作会谈</div>
+          <div class="item-summary">8月18-19日，中国中车集团董事长孙永才在京与湖南省省长毛伟明等工作会谈，表示将深化双方在轨道交通、磁浮产业、新能源装备、新材料等领域的合作，推动央地协同。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>湖南省统计局 · 8月20日</span></span>
+            <a class="item-link" href="https://tjj.hunan.gov.cn/hntj/tjgz/hnywg/202608/t20260820_34047840.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 赛默飞世尔科技 -->
+    <div class="card" data-tags="外事拜会,国际合作" tabindex="0">
+      <div class="card-enterprise-header">
+        <span class="enterprise-icon">🔬</span>
+        <span class="enterprise-name">赛默飞世尔科技（Thermo Fisher）</span>
+        <span class="enterprise-count">1 条资讯</span>
+      </div>
+      <div class="card-items">
+        <div class="card-item" data-tags="外事拜会,国际合作">
+          <div class="item-tags">
+            <span class="tag tag-global">#外事拜会</span>
+            <span class="tag tag-global">#国际合作</span>
+          </div>
+          <div class="item-title">商务部国际贸易谈判代表李成钢会见赛默飞世尔全球总裁江志成</div>
+          <div class="item-summary">8月17日，商务部国际贸易谈判代表兼副部长李成钢会见美国赛默飞世尔科技公司全球总裁江志成，双方就中美经贸关系、赛默飞世尔在华发展等进行交流。</div>
+          <div class="item-meta">
+            <span class="item-source"><span class="source-icon">📰</span><span>证券时报 · 8月17日</span></span>
+            <a class="item-link" href="https://www.stcn.com/article/detail/4080402.html" target="_blank" rel="noopener">查看原文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ========== 页脚 ========== -->
+<footer class="footer">
+  <p>由 <span class="brand">☕ 小品每周深烘</span> 自动生成 · 资讯来源包括政府官网、企业官网、权威媒体 · 仅供信息参考</p>
+  <p style="margin-top:4px;">Generated 2026-08-28</p>
+</footer>
+
+<!-- ========== 标签筛选脚本 ========== -->
+<script>
+(function() {
+  var filterBar = document.getElementById('tagFilterBar');
+  var cards = document.querySelectorAll('.card');
+
+  filterBar.addEventListener('click', function(e) {
+    var tagEl = e.target.closest('.tag-filter');
+    if (!tagEl) return;
+
+    filterBar.querySelectorAll('.tag-filter').forEach(function(t) { t.classList.remove('active'); });
+    tagEl.classList.add('active');
+
+    var selectedTag = tagEl.dataset.tag;
+
+    cards.forEach(function(card) {
+      if (selectedTag === 'all') {
+        card.classList.remove('hidden');
+      } else {
+        var cardTags = (card.dataset.tags || '').split(',');
+        var visible = cardTags.indexOf(selectedTag) !== -1;
+        card.classList.toggle('hidden', !visible);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      var visibleCards = Array.from(cards).filter(function(c) { return !c.classList.contains('hidden'); });
+      if (!visibleCards.length) return;
+      var current = document.activeElement;
+      var idx = visibleCards.indexOf(current);
+      if (e.key === 'ArrowRight' && idx < visibleCards.length - 1) {
+        visibleCards[idx + 1].focus();
+        e.preventDefault();
+      } else if (e.key === 'ArrowLeft' && idx > 0) {
+        visibleCards[idx - 1].focus();
+        e.preventDefault();
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
